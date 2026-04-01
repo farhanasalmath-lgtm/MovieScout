@@ -1,53 +1,76 @@
-import { Link, useNavigate } from "react-router-dom"
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 
-function Register(){
+function Register() {
 
- const [username,setUsername] = useState("")
- const [email,setEmail] = useState("")
- const [password,setPassword] = useState("")
+  const navigate = useNavigate()
 
- const navigate = useNavigate()
+  const [username, setUsername] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
- const handleRegister = () => {
+  const handleRegister = (e) => {
+    e.preventDefault()
 
-  if(!username || !email || !password){
-   alert("Fill all fields")
-   return
+    // ✅ Get old users
+    const existingUsers = JSON.parse(localStorage.getItem("users")) || []
+
+    // ✅ New user object
+   const newUser = {
+  id: Date.now(),
+  username,
+  email,
+  password,
+  role: "user",
+  createdAt: new Date().toLocaleDateString() // ✅ ADD THIS
+}
+
+    // ✅ Add user
+    existingUsers.push(newUser)
+
+    // ✅ Save to localStorage
+    localStorage.setItem("users", JSON.stringify(existingUsers))
+
+    alert("Registered successfully ✅")
+
+    navigate("/login")
   }
 
-  const users = JSON.parse(localStorage.getItem("users")) || []
+  return (
+    <div className="authPage">
+      <form className="authCard" onSubmit={handleRegister}>
 
-  const newUser = {
-   id: Date.now(),
-   username,
-   email,
-   password
-  }
+        <h2>Register</h2>
 
-  users.push(newUser)
+        <input
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={(e)=>setUsername(e.target.value)}
+          required
+        />
 
-  localStorage.setItem("users", JSON.stringify(users))
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e)=>setEmail(e.target.value)}
+          required
+        />
 
-  alert("Registered successfully!")
-  navigate("/login")
- }
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e)=>setPassword(e.target.value)}
+          required
+        />
 
- return(
-  <div className="authPage">
-   <div className="authCard">
-    <h2>Create Account</h2>
+        <button type="submit">Register</button>
 
-    <input placeholder="Username" onChange={(e)=>setUsername(e.target.value)} />
-    <input placeholder="Email" onChange={(e)=>setEmail(e.target.value)} />
-    <input placeholder="Password" type="password" onChange={(e)=>setPassword(e.target.value)} />
-
-    <button onClick={handleRegister}>Register</button>
-
-    <p>Already have an account? <Link to="/login">Login</Link></p>
-   </div>
-  </div>
- )
+      </form>
+    </div>
+  )
 }
 
 export default Register

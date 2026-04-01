@@ -12,6 +12,7 @@ import MovieDetails from "./pages/user/MovieDetails"
 import AdminDashboard from "./pages/admin/AdminDashboard"
 import Users from "./pages/admin/Users"
 
+
 function App(){
 
  const role = localStorage.getItem("role")

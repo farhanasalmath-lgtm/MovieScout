@@ -14,8 +14,11 @@ function Navbar(){
  },[])
 
  const handleLogout = () => {
-  localStorage.clear()
-  window.location.href = "/"
+  // ✅ ONLY remove login info
+  localStorage.removeItem("role")
+  localStorage.removeItem("username")
+
+  navigate("/") // better than reload
  }
 
  return(
@@ -29,7 +32,6 @@ function Navbar(){
     <Link to="/">Home</Link>
     <Link to="/favorites">Favorites</Link>
 
-    {/* NOT LOGGED */}
     {!role && (
       <>
         <Link to="/login">Login</Link>
@@ -37,7 +39,6 @@ function Navbar(){
       </>
     )}
 
-    {/* USER */}
     {role === "user" && (
       <>
         <span style={{marginLeft:"20px"}}>Hi, {username}</span>
@@ -45,7 +46,6 @@ function Navbar(){
       </>
     )}
 
-    {/* ADMIN */}
     {role === "admin" && (
       <>
         <Link to="/admin">Admin</Link>
@@ -59,7 +59,6 @@ function Navbar(){
   </nav>
 
  )
-
 }
 
 export default Navbar

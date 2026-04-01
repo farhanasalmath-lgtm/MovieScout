@@ -331,3 +331,197 @@ nav a:hover{
   color:white;
   cursor:pointer;
 }
+/* ===== ADMIN DASHBOARD ===== */
+
+.adminContainer {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 📌 Sidebar */
+.adminSidebar {
+  width: 230px;
+  background: rgba(10,15,35,0.8);
+  backdrop-filter: blur(10px);
+  padding: 30px 20px;
+}
+
+.adminSidebar h2 {
+  margin-bottom: 30px;
+  font-size: 22px;
+  background: linear-gradient(90deg,#60a5fa,#22d3ee);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.adminSidebar a {
+  display: block;
+  margin: 15px 0;
+  color: #cbd5f5;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.adminSidebar a:hover {
+  color: #7dd3fc;
+}
+
+/* 📊 Main Content */
+.adminContent {
+  flex: 1;
+  padding: 40px;
+}
+
+/* 📦 Stats Card */
+.adminCard {
+  background: rgba(30,41,59,0.4);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 16px;
+  width: 250px;
+  margin-top: 20px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.5),
+    0 0 10px rgba(59,130,246,0.3);
+}
+
+/* ===== USERS PAGE ===== */
+
+.userCard {
+  background: rgba(30,41,59,0.5);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  transition: 0.3s;
+}
+
+.userCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.deleteBtn {
+  background: linear-gradient(90deg,#ef4444,#dc2626);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.deleteBtn:hover {
+  transform: scale(1.05);
+}
+/* ===== STATS ROW ===== */
+.statsRow {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* ===== SEARCH INPUT ===== */
+.adminSearch {
+  width: 300px;
+  padding: 10px;
+  margin-top: 15px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #111827;
+  color: white;
+}
+
+/* ===== SMALL UI IMPROVEMENT ===== */
+.adminCard {
+  flex: 1;
+}
+/* ===== EXTRA ADMIN POLISH ===== */
+
+.adminCard {
+  transition: 0.3s;
+}
+
+.adminCard:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.userCard {
+  border: 1px solid rgba(59,130,246,0.2);
+}
+
+.userCard:hover {
+  box-shadow: 0 0 20px rgba(59,130,246,0.3);
+}
+
+.adminSearch:focus {
+  box-shadow: 0 0 10px rgba(59,130,246,0.5);
+}
+/* ===== USERS PAGE FINAL DESIGN ===== */
+
+.userCard {
+  background: linear-gradient(145deg, rgba(30,41,59,0.6), rgba(15,23,42,0.8));
+  border-radius: 18px;
+  padding: 20px 25px;
+  margin-bottom: 18px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  transition: all 0.3s ease;
+  border: 1px solid rgba(59,130,246,0.2);
+}
+
+/* Hover effect */
+.userCard:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.6),
+    0 0 20px rgba(59,130,246,0.4);
+}
+
+/* Left section */
+.userInfo h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #e0f2fe;
+}
+
+.userInfo p {
+  margin: 4px 0 10px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Meta info */
+.userMeta {
+  display: flex;
+  gap: 15px;
+  font-size: 13px;
+  color: #cbd5f5;
+}
+
+/* Delete button */
+.deleteBtn {
+  background: linear-gradient(135deg,#ef4444,#dc2626);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.deleteBtn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(239,68,68,0.7);
+}
