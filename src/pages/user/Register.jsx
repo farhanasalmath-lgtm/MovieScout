@@ -12,23 +12,27 @@ function Register() {
   const handleRegister = (e) => {
     e.preventDefault()
 
-    // ✅ Get old users
     const existingUsers = JSON.parse(localStorage.getItem("users")) || []
 
-    // ✅ New user object
-   const newUser = {
-  id: Date.now(),
-  username,
-  email,
-  password,
-  role: "user",
-  createdAt: new Date().toLocaleDateString() // ✅ ADD THIS
-}
+    const userExists = existingUsers.find(
+      (user) => user.username === username || user.email === email
+    )
 
-    // ✅ Add user
+    if (userExists) {
+      alert("Username or Email already exists ❌")
+      return
+    }
+
+    const newUser = {
+      id: Date.now(),
+      username,
+      email,
+      password,
+      role: "user",
+      createdAt: new Date().toLocaleDateString()
+    }
+
     existingUsers.push(newUser)
-
-    // ✅ Save to localStorage
     localStorage.setItem("users", JSON.stringify(existingUsers))
 
     alert("Registered successfully ✅")
@@ -38,31 +42,41 @@ function Register() {
 
   return (
     <div className="authPage">
-      <form className="authCard" onSubmit={handleRegister}>
+      <form className="authCard" onSubmit={handleRegister} autoComplete="off">
 
         <h2>Register</h2>
 
+        {/* Hidden trick inputs */}
+        <input type="text" name="fakeuser" style={{display:"none"}} />
+        <input type="password" name="fakepass" style={{display:"none"}} />
+
         <input
           type="text"
+          name="realusername"
           placeholder="Username"
           value={username}
           onChange={(e)=>setUsername(e.target.value)}
+          autoComplete="off"
           required
         />
 
         <input
           type="email"
+          name="realemail"
           placeholder="Email"
           value={email}
           onChange={(e)=>setEmail(e.target.value)}
+          autoComplete="off"
           required
         />
 
         <input
           type="password"
+          name="realpassword"
           placeholder="Password"
           value={password}
           onChange={(e)=>setPassword(e.target.value)}
+          autoComplete="new-password"
           required
         />
 

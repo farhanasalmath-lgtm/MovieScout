@@ -40,18 +40,26 @@ function Login(){
 
     {error && <p style={{color:"red"}}>{error}</p>}
 
+    {/* Hidden fields to trick browser autofill */}
+    <input type="text" name="fakeuser" style={{display:"none"}} />
+    <input type="password" name="fakepass" style={{display:"none"}} />
+
     <input 
      type="text"
+     name="realuser"
      placeholder="Username"
      value={username}
      onChange={(e)=>setUsername(e.target.value)}
+     autoComplete="off"
     />
 
     <input 
      type="password"
+     name="realpass"
      placeholder="Password"
      value={password}
      onChange={(e)=>setPassword(e.target.value)}
+     autoComplete="new-password"
     />
 
     <button onClick={handleLogin}>Login</button>

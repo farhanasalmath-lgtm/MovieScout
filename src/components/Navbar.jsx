@@ -3,62 +3,79 @@ import { useEffect, useState } from "react"
 
 function Navbar(){
 
- const navigate = useNavigate()
+  const navigate = useNavigate()
 
- const [role,setRole] = useState("")
- const [username,setUsername] = useState("")
+  const [role,setRole] = useState("")
+  const [username,setUsername] = useState("")
 
- useEffect(()=>{
-  setRole(localStorage.getItem("role"))
-  setUsername(localStorage.getItem("username"))
- },[])
+  useEffect(() => {
 
- const handleLogout = () => {
-  // ✅ ONLY remove login info
-  localStorage.removeItem("role")
-  localStorage.removeItem("username")
+    const updateUser = () => {
+      setRole(localStorage.getItem("role"))
+      setUsername(localStorage.getItem("username"))
+    }
 
-  navigate("/") // better than reload
- }
+    updateUser()
 
- return(
+    window.addEventListener("storage", updateUser)
 
-  <nav>
+    return () => {
+      window.removeEventListener("storage", updateUser)
+    }
 
-   <h2>MovieScout</h2>
+  }, [])
 
-   <div>
+  const handleLogout = () => {
+    localStorage.removeItem("role")
+    localStorage.removeItem("username")
 
-    <Link to="/">Home</Link>
-    <Link to="/favorites">Favorites</Link>
+    navigate("/")
 
-    {!role && (
-      <>
-        <Link to="/login">Login</Link>
-        <Link to="/register">Register</Link>
-      </>
-    )}
+    setRole("")
+    setUsername("")
+  }
 
-    {role === "user" && (
-      <>
-        <span style={{marginLeft:"20px"}}>Hi, {username}</span>
-        <button onClick={handleLogout}>Logout</button>
-      </>
-    )}
+  return(
 
-    {role === "admin" && (
-      <>
-        <Link to="/admin">Admin</Link>
-        <span style={{marginLeft:"20px"}}>Hi, {username}</span>
-        <button onClick={handleLogout}>Logout</button>
-      </>
-    )}
+    <nav>
 
-   </div>
+      <h2>MovieScout</h2>
 
-  </nav>
+      <div style={{display:"flex", alignItems:"center", gap:"15px"}}>
 
- )
+        <Link to="/">Home</Link>
+        <Link to="/favorites">Favorites</Link>
+
+        {/* NOT LOGGED */}
+        {!role && (
+          <>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
+          </>
+        )}
+
+        {/* USER */}
+        {role === "user" && (
+          <div style={{display:"flex", alignItems:"center", gap:"10px"}}>
+            <span>Hi, {username}</span>
+            <button onClick={handleLogout}>Logout</button>
+          </div>
+        )}
+
+        {/* ADMIN */}
+        {role === "admin" && (
+          <div style={{display:"flex", alignItems:"center", gap:"10px"}}>
+            <Link to="/admin">Admin</Link>
+            <span>Hi, {username}</span>
+            <button onClick={handleLogout}>Logout</button>
+          </div>
+        )}
+
+      </div>
+
+    </nav>
+
+  )
 }
 
 export default Navbar
